@@ -1,0 +1,70 @@
+import discord
+import random
+import requests
+from discord.ext import commands
+
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+
+user_data = {}  # {user_id : {"xp":int, "lvl":int}}
+bot = commands.Bot(command_prefix='$', intents=intents)
+@bot.event
+async def on_ready():
+    print(f'You have logged in as {bot.user}')
+
+class MyClient(discord.Client):
+    # Suppress error on the User attribute being None since it fills up later
+    user: discord.ClientUser
+
+    async def on_member_join(self, member):
+        guild = member.guild
+        if guild.system_channel is not None:
+            to_send = f'Welcome {member.mention} to {guild.name}!'
+            await guild.system_channel.send(to_send)
+
+@bot.command(name="helpme", description="Menampilkan command")
+async def helpme(ctx):
+    await ctx.send("""```
+Daftar Command Bot:
+
+$helpme           → Menampilkan semua command
+$meme             → Menampilkan meme
+$contohorganik    → Menampilkan contoh gambar organik
+$organik          → Menampilkan cara mengatasi sampah organik
+$contohanorganik  → Menampilkan contoh gambar anorganik
+$anorganik        → Menampilkan cara mengatasi anorganik
+```""")
+
+
+@bot.command(name="meme", description="Menampilkan meme")
+async def meme(ctx):
+    # Dan inilah cara Kamu mengganti nama file dari variabel!
+    await ctx.send("https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXlycTI4MGY2cGRldHZ5M2hybnVidzh4aXBkNmcxazBrNWNzeW02NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/iRTYTAhca7Nj7WVwC8/giphy.gif")
+
+@bot.command(name="contohorganik", description="Menampilkan contoh contoh sampah organik")
+async def contohorganik(ctx):
+    # Dan inilah cara Kamu mengganti nama file dari variabel!
+    with open('M2L2\images\sampah-organik.png', 'rb') as f:
+         picture = discord.File(f)
+    await ctx.send(file=picture)
+
+@bot.command(name="organik", description="Menampilkan cara mengatasi sampah organik")
+async def organik(ctx):
+    # Dan inilah cara Kamu mengganti nama file dari variabel! 
+    await ctx.send("Cara Mengatasi Sampah Organik: \n 1. **Dikomposkan** → jadi pupuk tanaman. \n 2. **Dibuat Eco-Enzyme** → cairan pembersih & pupuk cair. \n 3. **Dijadikan pakan ternak** (ayam/ikan). \n 4. **Fermentasi biogas** → jadi energi & pupuk. \n 5. **Dimanfaatkan untuk media tanam** (kulit telur, ampas kopi). \n 6. **Dipilah sejak awal** agar mudah diolah.")
+
+@bot.command(name="contohanorganik", description="Menampilkan contoh contoh sampah organik")
+async def contohanorganik(ctx):
+    # Dan inilah cara Kamu mengganti nama file dari variabel!
+    with open('M2L2\images\Image-Sampah-anorganik-e1686389719289.jpg', 'rb') as f:
+         picture = discord.File(f)
+    await ctx.send(file=picture)
+
+@bot.command(name="anorganik", description="Menampilkan cara mengatasi sampah anorganik")
+async def anorganik(ctx):
+    # Dan inilah cara Kamu mengganti nama file dari variabel! 
+    await ctx.send("**Cara Mengatasi Sampah Anorganik:** \n 1. Daur ulang (plastik, kertas, kaca, kaleng). \n 2. Mengurangi penggunaan barang sekali pakai. \n 3. Memanfaatkan kembali barang bekas (reuse). \n 4. Memilah sampah sejak dari rumah.\n 5. Mengumpulkan dan menabung sampah di bank sampah. \n 6. Membuat kerajinan dari barang bekas. \n 7. Mengedukasi masyarakat untuk hidup lebih hemat sampah dan tidak membuang sembarangan.")
+
+bot.run("TOKEN")
